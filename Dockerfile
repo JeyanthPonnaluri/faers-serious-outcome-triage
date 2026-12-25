@@ -1,6 +1,7 @@
 # Scoring service only. Training and the pipeline are not in this image.
 # Build requires trained artefacts in ./models (run `python -m faers_triage.modeling` first).
-FROM python:3.12-slim
+# Full image: LightGBM needs libgomp, which the slim image lacks.
+FROM python:3.12
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MODEL_DIR=/app/models
 WORKDIR /app
