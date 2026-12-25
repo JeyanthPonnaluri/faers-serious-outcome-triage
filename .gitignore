@@ -1,0 +1,8 @@
+Datasets/
+data/
+models/
+reports/*.parquet
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

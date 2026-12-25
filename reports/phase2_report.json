@@ -1,0 +1,514 @@
+{
+  "split": {
+    "type": "time",
+    "train_quarters": [
+      "25Q1",
+      "25Q2"
+    ],
+    "val_quarter": "25Q3",
+    "test_quarter": "25Q4",
+    "time_validated": true,
+    "sizes": {
+      "train": 668993,
+      "val": 411527,
+      "test": 385288
+    },
+    "prevalence": {
+      "train": 0.5459,
+      "val": 0.5756,
+      "test": 0.5667
+    }
+  },
+  "features": [
+    "age_years",
+    "sex_f",
+    "sex_m",
+    "n_drugs",
+    "n_suspect",
+    "n_primary_suspect",
+    "n_reactions"
+  ],
+  "label": "label_fda",
+  "lightgbm_tuning": {
+    "n_trials": 25,
+    "best_params": {
+      "learning_rate": 0.012388412976417889,
+      "num_leaves": 47,
+      "min_child_samples": 63,
+      "feature_fraction": 0.9567453643610201,
+      "bagging_fraction": 0.8285908026572391,
+      "lambda_l2": 0.0328883795522771
+    },
+    "best_iteration": 1283,
+    "best_validation_pr_auc": 0.7602
+  },
+  "models": {
+    "logistic_regression": {
+      "validation_discrimination_calibrated": {
+        "roc_auc": 0.648,
+        "pr_auc": 0.7137,
+        "pr_auc_lift": 1.24,
+        "brier": 0.2268,
+        "ece": 0.0,
+        "prevalence": 0.5756
+      },
+      "validation_recall_at_recall_target": 0.9,
+      "test_discrimination_raw": {
+        "roc_auc": 0.6906,
+        "pr_auc": 0.7499,
+        "pr_auc_lift": 1.323,
+        "brier": 0.2195,
+        "ece": 0.0317,
+        "prevalence": 0.5667
+      },
+      "test_discrimination_calibrated": {
+        "roc_auc": 0.6913,
+        "pr_auc": 0.7427,
+        "pr_auc_lift": 1.311,
+        "brier": 0.2186,
+        "ece": 0.0256,
+        "prevalence": 0.5667
+      },
+      "operating_points_test": {
+        "recall_target": {
+          "target_recall": 0.9,
+          "calibrated_probability_equivalent": 0.4856,
+          "threshold": 0.4225,
+          "precision": 0.6157,
+          "recall": 0.8983,
+          "f1": 0.7306,
+          "flagged_share": 0.8268,
+          "fn": 22213,
+          "fp": 122422,
+          "tp": 196129,
+          "tn": 44524
+        },
+        "cost_ratio": {
+          "ratio": 10,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 0,
+          "fp": 166946,
+          "tp": 218342,
+          "tn": 0
+        }
+      },
+      "cost_sensitivity_test": {
+        "2": {
+          "threshold_from_validation": 0.319,
+          "threshold": 0.319,
+          "precision": 0.5903,
+          "recall": 0.9667,
+          "f1": 0.733,
+          "flagged_share": 0.9281,
+          "fn": 7261,
+          "fp": 146515,
+          "tp": 211081,
+          "tn": 20431
+        },
+        "5": {
+          "threshold_from_validation": 0.001,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 0,
+          "fp": 166946,
+          "tp": 218342,
+          "tn": 0
+        },
+        "10": {
+          "threshold_from_validation": 0.001,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 0,
+          "fp": 166946,
+          "tp": 218342,
+          "tn": 0
+        },
+        "20": {
+          "threshold_from_validation": 0.001,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 0,
+          "fp": 166946,
+          "tp": 218342,
+          "tn": 0
+        }
+      },
+      "bootstrap_95ci_test_at_recall_target": {
+        "pr_auc": {
+          "low": 0.7479,
+          "high": 0.7516,
+          "n_resamples": 300
+        },
+        "roc_auc": {
+          "low": 0.689,
+          "high": 0.6923,
+          "n_resamples": 300
+        },
+        "recall": {
+          "low": 0.8971,
+          "high": 0.8996,
+          "n_resamples": 300
+        },
+        "precision": {
+          "low": 0.614,
+          "high": 0.6173,
+          "n_resamples": 300
+        },
+        "flagged_share": {
+          "low": 0.8256,
+          "high": 0.8279,
+          "n_resamples": 300
+        }
+      }
+    },
+    "lightgbm": {
+      "validation_discrimination_calibrated": {
+        "roc_auc": 0.693,
+        "pr_auc": 0.7536,
+        "pr_auc_lift": 1.309,
+        "brier": 0.2161,
+        "ece": 0.0,
+        "prevalence": 0.5756
+      },
+      "validation_recall_at_recall_target": 0.9132,
+      "test_discrimination_raw": {
+        "roc_auc": 0.7233,
+        "pr_auc": 0.7808,
+        "pr_auc_lift": 1.378,
+        "brier": 0.209,
+        "ece": 0.0166,
+        "prevalence": 0.5667
+      },
+      "test_discrimination_calibrated": {
+        "roc_auc": 0.7234,
+        "pr_auc": 0.7731,
+        "pr_auc_lift": 1.364,
+        "brier": 0.209,
+        "ece": 0.0181,
+        "prevalence": 0.5667
+      },
+      "operating_points_test": {
+        "recall_target": {
+          "target_recall": 0.9,
+          "calibrated_probability_equivalent": 0.4514,
+          "threshold": 0.3727,
+          "precision": 0.6218,
+          "recall": 0.9149,
+          "f1": 0.7404,
+          "flagged_share": 0.8337,
+          "fn": 18588,
+          "fp": 121479,
+          "tp": 199754,
+          "tn": 45467
+        },
+        "cost_ratio": {
+          "ratio": 10,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 1,
+          "fp": 166932,
+          "tp": 218341,
+          "tn": 14
+        }
+      },
+      "cost_sensitivity_test": {
+        "2": {
+          "threshold_from_validation": 0.327,
+          "threshold": 0.327,
+          "precision": 0.6096,
+          "recall": 0.9418,
+          "f1": 0.7401,
+          "flagged_share": 0.8756,
+          "fn": 12703,
+          "fp": 131713,
+          "tp": 205639,
+          "tn": 35233
+        },
+        "5": {
+          "threshold_from_validation": 0.15,
+          "threshold": 0.15,
+          "precision": 0.5673,
+          "recall": 0.9997,
+          "f1": 0.7239,
+          "flagged_share": 0.9986,
+          "fn": 61,
+          "fp": 166466,
+          "tp": 218281,
+          "tn": 480
+        },
+        "10": {
+          "threshold_from_validation": 0.001,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 1,
+          "fp": 166932,
+          "tp": 218341,
+          "tn": 14
+        },
+        "20": {
+          "threshold_from_validation": 0.001,
+          "threshold": 0.001,
+          "precision": 0.5667,
+          "recall": 1.0,
+          "f1": 0.7234,
+          "flagged_share": 1.0,
+          "fn": 1,
+          "fp": 166932,
+          "tp": 218341,
+          "tn": 14
+        }
+      },
+      "bootstrap_95ci_test_at_recall_target": {
+        "pr_auc": {
+          "low": 0.779,
+          "high": 0.7825,
+          "n_resamples": 300
+        },
+        "roc_auc": {
+          "low": 0.7216,
+          "high": 0.725,
+          "n_resamples": 300
+        },
+        "recall": {
+          "low": 0.9137,
+          "high": 0.916,
+          "n_resamples": 300
+        },
+        "precision": {
+          "low": 0.6201,
+          "high": 0.6235,
+          "n_resamples": 300
+        },
+        "flagged_share": {
+          "low": 0.8326,
+          "high": 0.8349,
+          "n_resamples": 300
+        }
+      }
+    }
+  },
+  "prevalence_reference_test": 0.5667,
+  "slices_test_lightgbm_recall_target": {
+    "age_band": {
+      "rows": [
+        {
+          "value": "18-64",
+          "n": 127705,
+          "prevalence": 0.6137,
+          "recall": 0.9693,
+          "precision": 0.6458,
+          "flagged_share": 0.9211,
+          "pr_auc": 0.8155
+        },
+        {
+          "value": "65+",
+          "n": 92082,
+          "prevalence": 0.6829,
+          "recall": 0.9907,
+          "precision": 0.6904,
+          "flagged_share": 0.9799,
+          "pr_auc": 0.8168
+        },
+        {
+          "value": "<18",
+          "n": 17702,
+          "prevalence": 0.4918,
+          "recall": 0.7504,
+          "precision": 0.6748,
+          "flagged_share": 0.5468,
+          "pr_auc": 0.795
+        },
+        {
+          "value": "unknown",
+          "n": 147799,
+          "prevalence": 0.4627,
+          "recall": 0.8037,
+          "precision": 0.53,
+          "flagged_share": 0.7016,
+          "pr_auc": 0.6555
+        }
+      ],
+      "recall_gap_max_minus_min": 0.2403
+    },
+    "sex": {
+      "rows": [
+        {
+          "value": "F",
+          "n": 184311,
+          "prevalence": 0.5709,
+          "recall": 0.9464,
+          "precision": 0.5946,
+          "flagged_share": 0.9087,
+          "pr_auc": 0.768
+        },
+        {
+          "value": "M",
+          "n": 121907,
+          "prevalence": 0.6522,
+          "recall": 0.984,
+          "precision": 0.6683,
+          "flagged_share": 0.9603,
+          "pr_auc": 0.8144
+        },
+        {
+          "value": "unknown",
+          "n": 79070,
+          "prevalence": 0.4251,
+          "recall": 0.6528,
+          "precision": 0.5982,
+          "flagged_share": 0.4639,
+          "pr_auc": 0.6836
+        }
+      ],
+      "recall_gap_max_minus_min": 0.3312
+    },
+    "reporter_occupation": {
+      "rows": [
+        {
+          "value": "CN",
+          "n": 129658,
+          "prevalence": 0.4384,
+          "recall": 0.9187,
+          "precision": 0.4986,
+          "flagged_share": 0.8079,
+          "pr_auc": 0.6487
+        },
+        {
+          "value": "HP",
+          "n": 82287,
+          "prevalence": 0.5253,
+          "recall": 0.916,
+          "precision": 0.5636,
+          "flagged_share": 0.8538,
+          "pr_auc": 0.7761
+        },
+        {
+          "value": "LW",
+          "n": 2474,
+          "prevalence": 0.8266,
+          "recall": 0.843,
+          "precision": 0.821,
+          "flagged_share": 0.8488,
+          "pr_auc": 0.8482
+        },
+        {
+          "value": "MD",
+          "n": 75639,
+          "prevalence": 0.7718,
+          "recall": 0.9196,
+          "precision": 0.8028,
+          "flagged_share": 0.884,
+          "pr_auc": 0.8967
+        },
+        {
+          "value": "PH",
+          "n": 18112,
+          "prevalence": 0.6993,
+          "recall": 0.897,
+          "precision": 0.7579,
+          "flagged_share": 0.8276,
+          "pr_auc": 0.8638
+        }
+      ],
+      "recall_gap_max_minus_min": 0.0766
+    },
+    "report_type": {
+      "rows": [
+        {
+          "value": "30DAY",
+          "n": 7824,
+          "prevalence": 0.0226,
+          "recall": 0.8814,
+          "precision": 0.0346,
+          "flagged_share": 0.5764,
+          "pr_auc": 0.1306
+        },
+        {
+          "value": "DIR",
+          "n": 12379,
+          "prevalence": 0.6561,
+          "recall": 0.9618,
+          "precision": 0.8223,
+          "flagged_share": 0.7674,
+          "pr_auc": 0.854
+        },
+        {
+          "value": "EXP",
+          "n": 202029,
+          "prevalence": 0.97,
+          "recall": 0.9149,
+          "precision": 0.9757,
+          "flagged_share": 0.9096,
+          "pr_auc": 0.9849
+        },
+        {
+          "value": "PER",
+          "n": 162906,
+          "prevalence": 0.0858,
+          "recall": 0.8867,
+          "precision": 0.1005,
+          "flagged_share": 0.757,
+          "pr_auc": 0.1987
+        }
+      ],
+      "recall_gap_max_minus_min": 0.0804
+    }
+  },
+  "shap_importance_test_lightgbm": [
+    {
+      "feature": "n_drugs",
+      "mean_abs_shap": 0.3868
+    },
+    {
+      "feature": "n_reactions",
+      "mean_abs_shap": 0.2678
+    },
+    {
+      "feature": "age_years",
+      "mean_abs_shap": 0.2494
+    },
+    {
+      "feature": "sex_m",
+      "mean_abs_shap": 0.1652
+    },
+    {
+      "feature": "n_suspect",
+      "mean_abs_shap": 0.1234
+    },
+    {
+      "feature": "sex_f",
+      "mean_abs_shap": 0.0701
+    },
+    {
+      "feature": "n_primary_suspect",
+      "mean_abs_shap": 0.063
+    }
+  ],
+  "limitations": [
+    "Time-based split.",
+    "Calibration and thresholds are both fitted on validation; test is used once.",
+    "Labels: FDA set includes OT (other serious). Results depend on this definition (see legacy label in Phase 0).",
+    "Features are intake-time; n_reactions should be reviewed before production use.",
+    "Logistic regression was not tuned; it is a reference point, not a tuned competitor.",
+    "The final model is trained on train only, not refitted on train+validation."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "status": "pass",
+  "failed": [],
+  "warned": [
+    "role_codes_known"
+  ],
+  "checks": [
+    {
+      "name": "cases_keys_not_null",
+      "value": 0.0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "cases_primaryid_unique",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "duplicate primaryids after dedup"
+    },
+    {
+      "name": "cases_caseid_unique",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "one row per case after dedup"
+    },
+    {
+      "name": "drug_rows_without_demo_record",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "child rows whose primaryid has no DEMO record in any quarter"
+    },
+    {
+      "name": "drug_rows_of_superseded_versions_dropped",
+      "value": 1255637.0,
+      "status": "info",
+      "detail": "expected: children of older case versions"
+    },
+    {
+      "name": "reac_rows_without_demo_record",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "child rows whose primaryid has no DEMO record in any quarter"
+    },
+    {
+      "name": "reac_rows_of_superseded_versions_dropped",
+      "value": 831082.0,
+      "status": "info",
+      "detail": "expected: children of older case versions"
+    },
+    {
+      "name": "outc_rows_without_demo_record",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "child rows whose primaryid has no DEMO record in any quarter"
+    },
+    {
+      "name": "outc_rows_of_superseded_versions_dropped",
+      "value": 137755.0,
+      "status": "info",
+      "detail": "expected: children of older case versions"
+    },
+    {
+      "name": "outc_codes_known",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "OUTC_COD outside the FDA code set"
+    },
+    {
+      "name": "role_codes_known",
+      "value": 183.0,
+      "status": "warn",
+      "detail": "ROLE_COD outside documented PS/SS/C/I; not used as suspect. 25Q1 contains 'DN' (undocumented)"
+    },
+    {
+      "name": "age_in_range",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "age_years outside 0..120"
+    },
+    {
+      "name": "deleted_cases_absent",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "silver cases that a DELETE file removes"
+    },
+    {
+      "name": "gold_rows_equal_cases",
+      "value": 0.0,
+      "status": "pass",
+      "detail": "one gold row per kept case"
+    },
+    {
+      "name": "gold_primaryid_unique",
+      "value": 0.0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "gold_label_not_null",
+      "value": 0.0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "label_prevalence_fda_in_bounds",
+      "value": 0.5596797124862192,
+      "status": "pass",
+      "detail": "FDA-set positive rate; expected 0.45..0.65"
+    },
+    {
+      "name": "share_cases_without_outcome_rows",
+      "value": 0.4403202875137808,
+      "status": "info",
+      "detail": "treated as non-serious (label 0)"
+    },
+    {
+      "name": "share_age_missing_or_invalid",
+      "value": 0.3971707072140417,
+      "status": "info",
+      "detail": ""
+    },
+    {
+      "name": "label_prevalence_legacy",
+      "value": 0.2730794210428651,
+      "status": "info",
+      "detail": "DE/LT/HO only"
+    }
+  ],
+  "n_cases": 1465808,
+  "n_gold": 1465808
+}

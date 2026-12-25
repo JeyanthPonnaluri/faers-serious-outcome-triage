@@ -1,0 +1,84 @@
+{
+  "data": {
+    "source": "raw files",
+    "quarter": "25Q1",
+    "cases_after_dedup": 400514,
+    "cases_with_no_outcome_rows": 175814
+  },
+  "label_definitions": {
+    "fda_serious": {
+      "n_cases": 400514,
+      "prevalence": 0.561,
+      "models": {
+        "prevalence": {
+          "threshold": 0.561,
+          "roc_auc": 0.5,
+          "pr_auc": 0.561,
+          "pr_auc_lift_over_prevalence": 1.0,
+          "brier": 0.2463,
+          "precision": 0.561,
+          "recall": 1.0,
+          "f1": 0.7188,
+          "flagged_share": 1.0,
+          "tn": 0,
+          "fp": 35163,
+          "fn": 0,
+          "tp": 44940
+        },
+        "logistic_regression": {
+          "threshold": 0.3724,
+          "roc_auc": 0.6607,
+          "pr_auc": 0.7276,
+          "pr_auc_lift_over_prevalence": 1.297,
+          "brier": 0.226,
+          "precision": 0.564,
+          "recall": 0.9925,
+          "f1": 0.7192,
+          "flagged_share": 0.9873,
+          "tn": 677,
+          "fp": 34486,
+          "fn": 338,
+          "tp": 44602
+        }
+      }
+    },
+    "legacy_de_lt_ho": {
+      "n_cases": 400514,
+      "prevalence": 0.2784,
+      "models": {
+        "prevalence": {
+          "threshold": 0.2784,
+          "roc_auc": 0.5,
+          "pr_auc": 0.2784,
+          "pr_auc_lift_over_prevalence": 1.0,
+          "brier": 0.2009,
+          "precision": 0.2784,
+          "recall": 1.0,
+          "f1": 0.4356,
+          "flagged_share": 1.0,
+          "tn": 0,
+          "fp": 57801,
+          "fn": 0,
+          "tp": 22302
+        },
+        "logistic_regression": {
+          "threshold": 0.2413,
+          "roc_auc": 0.618,
+          "pr_auc": 0.4019,
+          "pr_auc_lift_over_prevalence": 1.444,
+          "brier": 0.1925,
+          "precision": 0.3357,
+          "recall": 0.7057,
+          "f1": 0.455,
+          "flagged_share": 0.5853,
+          "tn": 26656,
+          "fp": 31145,
+          "fn": 6563,
+          "tp": 15739
+        }
+      }
+    }
+  },
+  "split": "stratified 60/20/20, seed 42",
+  "threshold_rule": "max F1 on validation split, applied once to test"
+}

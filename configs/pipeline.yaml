@@ -1,0 +1,6 @@
+# Pipeline settings. Label codes live in faers_triage/labels.py (single source of truth).
+quarters: ["25Q1", "25Q2", "25Q3", "25Q4"]
+quality:
+  max_age_years: 120
+  # Warn (not fail) if the FDA-set positive rate falls outside this range.
+  label_prevalence_fda_bounds: [0.45, 0.65]

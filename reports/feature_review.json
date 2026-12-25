@@ -1,0 +1,118 @@
+{
+  "split": "stratified_random",
+  "time_validated": false,
+  "hyperparameters": {
+    "fixed_from_phase2": {
+      "learning_rate": 0.01179989056480311,
+      "num_leaves": 108,
+      "min_child_samples": 22,
+      "feature_fraction": 0.9619293675224941,
+      "bagging_fraction": 0.7630136168230365,
+      "lambda_l2": 0.0538779467921936
+    },
+    "boosting_rounds": 826
+  },
+  "feature_sets": {
+    "current": [
+      "age_years",
+      "sex_f",
+      "sex_m",
+      "n_drugs",
+      "n_suspect",
+      "n_primary_suspect",
+      "n_reactions"
+    ],
+    "no_reactions": [
+      "age_years",
+      "sex_f",
+      "sex_m",
+      "n_drugs",
+      "n_suspect",
+      "n_primary_suspect"
+    ],
+    "plus_report_type": [
+      "age_years",
+      "sex_f",
+      "sex_m",
+      "n_drugs",
+      "n_suspect",
+      "n_primary_suspect",
+      "n_reactions",
+      "rept_EXP",
+      "rept_PER",
+      "rept_DIR",
+      "rept_30DAY",
+      "rept_5DAY",
+      "rept_other"
+    ]
+  },
+  "results": {
+    "current": {
+      "test_discrimination_calibrated": {
+        "roc_auc": 0.7078,
+        "pr_auc": 0.7648,
+        "pr_auc_lift": 1.363,
+        "brier": 0.2129,
+        "ece": 0.0047,
+        "prevalence": 0.561
+      },
+      "test_recall_target": {
+        "target": 0.9,
+        "threshold": 0.3794,
+        "precision": 0.593,
+        "recall": 0.9272,
+        "f1": 0.7234,
+        "flagged_share": 0.8772,
+        "fn": 3271,
+        "fp": 28600,
+        "tp": 41669,
+        "tn": 6563
+      }
+    },
+    "no_reactions": {
+      "test_discrimination_calibrated": {
+        "roc_auc": 0.6875,
+        "pr_auc": 0.7467,
+        "pr_auc_lift": 1.331,
+        "brier": 0.2183,
+        "ece": 0.0038,
+        "prevalence": 0.561
+      },
+      "test_recall_target": {
+        "target": 0.9,
+        "threshold": 0.4077,
+        "precision": 0.5929,
+        "recall": 0.9057,
+        "f1": 0.7166,
+        "flagged_share": 0.857,
+        "fn": 4238,
+        "fp": 27950,
+        "tp": 40702,
+        "tn": 7213
+      }
+    },
+    "plus_report_type": {
+      "test_discrimination_calibrated": {
+        "roc_auc": 0.9641,
+        "pr_auc": 0.9692,
+        "pr_auc_lift": 1.728,
+        "brier": 0.0585,
+        "ece": 0.0033,
+        "prevalence": 0.561
+      },
+      "test_recall_target": {
+        "target": 0.9,
+        "threshold": 0.7271,
+        "precision": 0.9615,
+        "recall": 0.9018,
+        "f1": 0.9307,
+        "flagged_share": 0.5262,
+        "fn": 4412,
+        "fp": 1624,
+        "tp": 40528,
+        "tn": 33539
+      }
+    }
+  },
+  "caveat": "rept_cod (report type) is recorded when the report is submitted, and expedited (EXP) reports are the regulatory category for serious events. It is therefore close to a restatement of the label, not an independent intake signal. See the interpretation in the README."
+}

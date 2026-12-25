@@ -1,0 +1,13 @@
+# Phase 2 modelling settings. Test data is used once, for the final report.
+split:
+  mode: auto          # auto = time split if >= 3 quarters, else stratified (flagged as not time-validated)
+seed: 42
+optuna_trials: 25     # tuned on validation PR-AUC only
+decision:
+  recall_target: 0.90          # operating point 1: flag enough cases to catch 90% of serious ones
+  cost_ratio: 10               # operating point 2: minimise FN*10 + FP (cost ratio used in earlier docs)
+  cost_ratio_sensitivity: [2, 5, 10, 20]
+bootstrap_resamples: 300
+shap_sample: 5000
+slices:
+  min_n: 500
